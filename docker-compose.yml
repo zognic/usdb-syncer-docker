@@ -1,0 +1,20 @@
+services:
+  usdb-syncer:
+    build: .
+    image: usdb-syncer:0.27.0
+    container_name: usdb-syncer
+    init: true
+    restart: unless-stopped
+    user: "99:100"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${HOST_PORT:-8095}:8080"
+    tmpfs:
+      - /tmp:size=1g,mode=1777
+      - /config/.local/share/python_keyring:uid=99,gid=100,mode=0700,size=1m
+    volumes:
+      - ${CONFIG_DIR:-./config}:/config
+      - ${SONGS_DIR:-./songs}:/songs
+      - ${SECRETS_DIR:-./secrets}:/run/secrets:ro

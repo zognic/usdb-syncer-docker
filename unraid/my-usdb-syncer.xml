@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>usdb-syncer</Name>
+  <Repository>usdb-syncer:0.27.0</Repository>
+  <Registry/>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/bohning/usdb_syncer/issues</Support>
+  <Project>https://github.com/bohning/usdb_syncer</Project>
+  <Overview>Headless USDB Syncer with its web interface and HTTP API. Locally built image. No authentication: keep it on the LAN. The port is published on 192.168.1.100:8095 only, through Extra Parameters; change the address and port there.</Overview>
+  <Category>MediaApp:Music</Category>
+  <WebUI>http://192.168.1.100:8095/</WebUI>
+  <TemplateURL/>
+  <Icon/>
+  <ExtraParams>--init --restart unless-stopped --user 99:100 --cap-drop=ALL --security-opt no-new-privileges --read-only --tmpfs /tmp:size=1g,mode=1777 --tmpfs /config/.local/share/python_keyring:uid=99,gid=100,mode=0700,size=1m -p 192.168.1.100:8095:8080</ExtraParams>
+  <PostArgs/>
+  <CPUset>0,1</CPUset>
+  <Requires/>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/usdb-syncer" Mode="rw" Description="Settings, database and logs" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/usdb-syncer</Config>
+  <Config Name="Songs" Target="/songs" Default="/mnt/user/ROMS/karaoke" Mode="rw" Description="Downloaded UltraStar songs" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/ROMS/karaoke</Config>
+  <Config Name="Secrets" Target="/run/secrets" Default="/mnt/user/system/usdb-syncer-secrets" Mode="ro" Description="Folder containing the usdb_user and usdb_pass files" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/system/usdb-syncer-secrets</Config>
+</Container>

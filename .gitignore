@@ -1,0 +1,10 @@
+# Never commit credentials or local data
+secrets/
+usdb_user
+usdb_pass
+!secrets.example/usdb_user
+!secrets.example/usdb_pass
+.env
+config/
+songs/
+.DS_Store
